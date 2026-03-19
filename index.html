@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cádiz Coast Rentals | Mobile App</title>
+    <meta name="description" content="Alquileres exclusivos en la costa de Cádiz. Encuentra tu casa ideal, los mejores sitios para comer y actividades únicas.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#007bff">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="app-header">
+        <h1>Costa de Cádiz Rentals</h1>
+    </header>
+
+    <main>
+        <!-- CASAS View -->
+        <section id="view-houses" class="view active">
+            <h2 class="section-title">Casas Exclusivas</h2>
+            
+            <div class="card">
+                <img src="assets/casa_cadiz_1.png" alt="Villa Atlántica" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Villa Atlántica</h3>
+                    <p class="card-desc">Lujosa villa en el corazón de Roche con vistas directas al Atlántico. 4 habitaciones, piscina privada y acceso directo a la playa.</p>
+                    <div class="card-footer">
+                        <span class="price">450€ / noche</span>
+                        <button class="calendar-btn" onclick="openCalendar('Villa Atlántica')">
+                            <i class="far fa-calendar-alt"></i> Disponibilidad
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/casa_cadiz_2.png" alt="Patio Gaditano" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Patio Gaditano</h3>
+                    <p class="card-desc">Casa tradicional restaurada en el casco histórico de Cádiz. Patio andaluz lleno de flores y terraza con vistas a la catedral.</p>
+                    <div class="card-footer">
+                        <span class="price">180€ / noche</span>
+                        <button class="calendar-btn" onclick="openCalendar('Patio Gaditano')">
+                            <i class="far fa-calendar-alt"></i> Disponibilidad
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/casa_cadiz_3.png" alt="Ático Blue Horizon" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Ático Blue Horizon</h3>
+                    <p class="card-desc">Moderno ático en el Paseo Marítimo. Ventanales panorámicos y diseño minimalista. Ideal para disfrutar de los mejores atardeceres.</p>
+                    <div class="card-footer">
+                        <span class="price">220€ / noche</span>
+                        <button class="calendar-btn" onclick="openCalendar('Ático Blue Horizon')">
+                            <i class="far fa-calendar-alt"></i> Disponibilidad
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="assets/casa_cadiz_4.png" alt="Roche Pine House" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Roche Pine House</h3>
+                    <p class="card-desc">Idílica cabaña moderna rodeada de pinos y calas escondidas. Un oasis de paz y lujo en plena naturaleza.</p>
+                    <div class="card-footer">
+                        <span class="price">300€ / noche</span>
+                        <button class="calendar-btn" onclick="openCalendar('Roche Pine House')">
+                            <i class="far fa-calendar-alt"></i> Disponibilidad
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMER View -->
+        <section id="view-dining" class="view">
+            <h2 class="section-title">Sitios de Comer</h2>
+            <div class="card">
+                <img src="assets/restaurante_cadiz.png" alt="Restaurante La Bahía" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">La Perla de la Bahía</h3>
+                    <p class="card-desc">Descubre el auténtico sabor del atún rojo de almadraba en un entorno inmejorable frente al mar.</p>
+                    <p class="card-desc" style="font-size: 0.8rem;"><i class="fas fa-star" style="color: gold;"></i> 4.9 (120 reviews)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVIDADES View -->
+        <section id="view-activities" class="view">
+            <h2 class="section-title">Actividades</h2>
+            <div class="card">
+                <img src="assets/actividad_cadiz.png" alt="Surf El Palmar" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Surf en El Palmar</h3>
+                    <p class="card-desc">Aprende a surfear en una de las playas más salvajes y hermosas de la provincia.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchView('houses', this)">
+            <i class="fas fa-home"></i>
+            <span>Casas</span>
+        </div>
+        <div class="nav-item" onclick="switchView('dining', this)">
+            <i class="fas fa-utensils"></i>
+            <span>Comer</span>
+        </div>
+        <div class="nav-item" onclick="switchView('activities', this)">
+            <i class="fas fa-skiing-nordic"></i>
+            <span>Actividades</span>
+        </div>
+    </nav>
+
+    <!-- Calendar Modal -->
+    <div id="calendar-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-house-name">Disponibilidad</h3>
+                <button class="close-modal" onclick="closeCalendar()">&times;</button>
+            </div>
+            <div class="calendar-grid">
+                <!-- Calendar content -->
+                <div class="calendar-day">L</div><div class="calendar-day">M</div><div class="calendar-day">X</div><div class="calendar-day">J</div><div class="calendar-day">V</div><div class="calendar-day">S</div><div class="calendar-day">D</div>
+                <div class="calendar-day">1</div><div class="calendar-day">2</div><div class="calendar-day unavailable">3</div><div class="calendar-day unavailable">4</div><div class="calendar-day selected">5</div><div class="calendar-day selected">6</div><div class="calendar-day">7</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker Registrado!', reg))
+                    .catch(err => console.log('Fallo al registrar SW!', err));
+            });
+        }
+    </script>
+</body>
+</html>
